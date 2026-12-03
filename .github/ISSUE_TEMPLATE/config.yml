@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report an error privately
+    url: https://github.com/adamshamos/post-quantum-rsa-checklist/security/advisories/new
+    about: Use this if describing the error in public would itself cause harm.
+  - name: A vulnerability in a product or service
+    url: https://github.com/adamshamos/post-quantum-rsa-checklist/blob/main/SECURITY.md
+    about: Report it to that vendor. It cannot be fixed here.

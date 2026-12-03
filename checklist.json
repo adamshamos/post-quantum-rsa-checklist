@@ -1,0 +1,1406 @@
+{
+  "$schema": "https://raw.githubusercontent.com/adamshamos/post-quantum-rsa-checklist/main/checklist.schema.json",
+  "schema_version": 1,
+  "title": "Post-Quantum Exposure Checklist: RSA and Elliptic Curves",
+  "author": "Adam Shamos",
+  "author_url": "https://x.com/adamshamos",
+  "repository": "https://github.com/adamshamos/post-quantum-rsa-checklist",
+  "summary": "Find where systems depend on RSA and elliptic-curve cryptography, and what to migrate first, after the U.S. government's December 2, 2026 push toward post-quantum cryptography.",
+  "version": "2026-12-03",
+  "last_reviewed": "2026-12-03",
+  "disclaimer": "Impacted means there is something to migrate, not that a system was breached. This is a self-check based on public information as of the last_reviewed date. It is not a security assessment or legal advice.",
+  "results": {
+    "impacted": "The check's Impacted if condition is met.",
+    "clear": "The condition is not met, or a Clear if condition is met.",
+    "not-applicable": "The check does not apply.",
+    "unknown": "Could not be determined. Say what would settle it."
+  },
+  "action_levels": {
+    "Now": "A fix or a concrete step is available today.",
+    "Prepare": "No full fix exists yet, so build the inventory and get ready to switch.",
+    "Track": "Someone else has to move first."
+  },
+  "severity_levels": {
+    "high": "Impacted heavily if: the fix may need new hardware or cannot be shipped as an update.",
+    "elevated": "Impacted more if: the condition makes the exposure or the fix harder.",
+    "normal": "Impacted if, or Clear if: the standard case.",
+    "info": "A method check, or a dependency someone else has to fix."
+  },
+  "priority_questions": [
+    "How long must this data or signature stay trustworthy?",
+    "Can the system be reached from the internet?",
+    "How long will the fix take?"
+  ],
+  "frameworks": {
+    "nist_csf_2": "NIST Cybersecurity Framework 2.0 subcategories",
+    "iso_27001_2022": "ISO/IEC 27001:2022 Annex A controls",
+    "note": "Indicative mapping per area, to help file the work under existing controls. Not a certification mapping."
+  },
+  "areas": [
+    {
+      "id": "0",
+      "title": "Inventory (start here)",
+      "page": "checklist/company/00-inventory.md",
+      "at_risk": "You cannot fix what you have not found. Every other area depends on this list.",
+      "who_moves_first": "You",
+      "action": "Now",
+      "frameworks": {
+        "nist_csf_2": [
+          "ID.AM-01",
+          "ID.AM-02",
+          "ID.AM-07"
+        ],
+        "iso_27001_2022": [
+          "A.5.9",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "0.1",
+          "check": "Write down where cryptography is used: public hostnames, internal services, sign-in, stored data, signing, devices, vendors.",
+          "page": "checklist/company/00-inventory.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** no such list exists. NIST says the migration begins with a cryptographic inventory ([NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)), and you cannot plan without one.",
+          "links": [
+            "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+          ],
+          "area": "0"
+        },
+        {
+          "id": "0.2",
+          "check": "If you have more than a few dozen systems, scan instead of checking by hand.",
+          "page": "checklist/company/00-inventory.md",
+          "rule": null,
+          "severity": "info",
+          "guidance": "Use a TLS scanner across your hostnames, the certificate and key inventories in your cloud consoles, and a code search for crypto libraries. Open-source scanners that report post-quantum key exchange include [testssl.sh](https://github.com/testssl/testssl.sh) 3.2 or later, [sslscan](https://github.com/rbsec/sslscan) 2.2 or later and [sslyze](https://github.com/nabla-c0d3/sslyze) 7.0 or later for TLS, and [ssh-audit](https://github.com/jtesta/ssh-audit) 3.3 or later for SSH. Nmap's `ssl-enum-ciphers` does not check for it. The manual checks in the other areas then become spot checks.",
+          "links": [
+            "https://github.com/testssl/testssl.sh",
+            "https://github.com/rbsec/sslscan",
+            "https://github.com/nabla-c0d3/sslyze",
+            "https://github.com/jtesta/ssh-audit"
+          ],
+          "area": "0"
+        },
+        {
+          "id": "0.3",
+          "check": "For each item, record the algorithm, where it runs, and who owns it.",
+          "page": "checklist/company/00-inventory.md",
+          "rule": null,
+          "severity": "info",
+          "guidance": "The same record feeds audits, customer questionnaires and the emergency plan in [area 13](13-emergency-plan.md).",
+          "links": [],
+          "area": "0"
+        },
+        {
+          "id": "0.4",
+          "check": "Keep the inventory in a standard, machine-readable format: a cryptography bill of materials (CBOM).",
+          "page": "checklist/company/00-inventory.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** the inventory lives only in a spreadsheet or a document. A CBOM in the CycloneDX format, standardized as ECMA-424, can be generated by tools, compared release by release, and shared with customers ([CycloneDX](https://cyclonedx.org/capabilities/cbom/)). Open-source generators include [CBOMkit](https://github.com/cbomkit/cbomkit), which flags quantum-vulnerable algorithms, and [cdxgen](https://github.com/cdxgen/cdxgen). Executive Order 14412 tells CISA to publish the minimum elements of a CBOM by March 19, 2027 ([White House](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/)).",
+          "links": [
+            "https://cyclonedx.org/capabilities/cbom/",
+            "https://github.com/cbomkit/cbomkit",
+            "https://github.com/cdxgen/cdxgen",
+            "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/"
+          ],
+          "area": "0"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Web traffic encryption",
+      "page": "checklist/company/01-web-traffic-encryption.md",
+      "at_risk": "Traffic recorded today could be decrypted later if the classical key exchange is broken.",
+      "who_moves_first": "You: server, CDN or load balancer settings",
+      "action": "Now",
+      "frameworks": {
+        "nist_csf_2": [
+          "PR.DS-02"
+        ],
+        "iso_27001_2022": [
+          "A.5.14",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "1.1",
+          "check": "Open your site in Chrome, open DevTools, and read the key exchange in the Security panel (called Privacy and security in some versions).",
+          "page": "checklist/company/01-web-traffic-encryption.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** it shows anything other than X25519MLKEM768, such as X25519 or P-256.",
+          "links": [],
+          "area": "1"
+        },
+        {
+          "id": "1.2",
+          "check": "Repeat for every public hostname: APIs, admin panels, staging, mobile backends.",
+          "page": "checklist/company/01-web-traffic-encryption.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any hostname bypasses your CDN or sits on an older load balancer. Some cloud load balancers need a post-quantum TLS policy chosen per listener. On AWS, existing listeners keep their classical policy until you change it, and listeners created from code default to a classical one ([AWS announcement](https://aws.amazon.com/about-aws/whats-new/2025/11/network-load-balancers-post-quantum-key-exchange-tls), [AWS policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html)).",
+          "links": [
+            "https://aws.amazon.com/about-aws/whats-new/2025/11/network-load-balancers-post-quantum-key-exchange-tls",
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html"
+          ],
+          "area": "1"
+        },
+        {
+          "id": "1.3",
+          "check": "If a CDN or proxy sits in front, check the connection from it to your origin server.",
+          "page": "checklist/company/01-web-traffic-encryption.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** the origin runs a TLS library without ML-KEM, such as OpenSSL before 3.5. Cloudflare measured about 13% of origin servers supporting it in September 2026 ([Cloudflare](https://blog.cloudflare.com/automatic-key-exchange-for-origins/)).",
+          "links": [
+            "https://blog.cloudflare.com/automatic-key-exchange-for-origins/"
+          ],
+          "area": "1"
+        },
+        {
+          "id": "1.4",
+          "check": "Check the clients that are not browsers: mobile apps, scripts, server-to-server API calls.",
+          "page": "checklist/company/01-web-traffic-encryption.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** they run on a runtime without ML-KEM. Both sides must support it. Cloudflare keeps a [support table](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/) by library and version.",
+          "links": [
+            "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
+          ],
+          "area": "1"
+        },
+        {
+          "id": "1.5",
+          "check": "Check whether any server still accepts TLS 1.2.",
+          "page": "checklist/company/01-web-traffic-encryption.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** yes. Post-quantum key exchange exists only in TLS 1.3, and the IETF will not add it to TLS 1.2, so TLS 1.2 clients stay on classical crypto ([RFC 9851](https://www.rfc-editor.org/rfc/rfc9851.html)).",
+          "links": [
+            "https://www.rfc-editor.org/rfc/rfc9851.html"
+          ],
+          "area": "1"
+        },
+        {
+          "id": "1.6",
+          "check": "Confirm the post-quantum option you switch on is a hybrid at the strength you need, and roll it out in stages.",
+          "page": "checklist/company/01-web-traffic-encryption.md",
+          "rule": "Clear if",
+          "severity": "normal",
+          "guidance": "**Clear if** it is a hybrid, at the right strength, and you tested it. A hybrid pairs a classical and a post-quantum algorithm and holds as long as either one does ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)). X25519MLKEM768 is the web default and fits most commercial systems. National security systems need ML-KEM-1024 under CNSA 2.0 ([NSA](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF)). In TLS that is `SecP384r1MLKEM1024`, the only hybrid at that level, or `MLKEM1024` alone. The NSA advisory points to RFC 10024 where a hybrid is needed ([analysis](https://words.filippo.io/nsa-advisory/)). The larger handshake trips some old firewalls and servers, so test before enabling it everywhere ([Cloudflare](https://blog.cloudflare.com/automatic-key-exchange-for-origins/)).",
+          "links": [
+            "https://www.rfc-editor.org/rfc/rfc10024.html",
+            "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
+            "https://words.filippo.io/nsa-advisory/",
+            "https://blog.cloudflare.com/automatic-key-exchange-for-origins/"
+          ],
+          "area": "1"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Website certificates",
+      "page": "checklist/company/02-website-certificates.md",
+      "at_risk": "Certificates prove a site is yours using RSA or EC signatures. A break would let attackers impersonate it.",
+      "who_moves_first": "Certificate authorities and browsers, then you",
+      "action": "Prepare",
+      "frameworks": {
+        "nist_csf_2": [
+          "PR.DS-02",
+          "PR.PS-01"
+        ],
+        "iso_27001_2022": [
+          "A.8.9",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "2.1",
+          "check": "Click the padlock on each hostname and read the certificate's public key type.",
+          "page": "checklist/company/02-website-certificates.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** it is RSA or ECDSA. That covers practically every publicly trusted web certificate today. The NSA advisory flags \"elliptic curves other than P-384 or P-521\" ([NSA advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)). It names no curve, but as Filippo Valsorda notes, that covers the common P-256 ([analysis](https://words.filippo.io/nsa-advisory/)).",
+          "links": [
+            "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+            "https://words.filippo.io/nsa-advisory/"
+          ],
+          "area": "2"
+        },
+        {
+          "id": "2.2",
+          "check": "Check how certificates get renewed.",
+          "page": "checklist/company/02-website-certificates.md",
+          "rule": "Impacted more if",
+          "severity": "elevated",
+          "guidance": "**Impacted more if** renewal is manual. Automated renewal (ACME) lets you change key type quickly, and switch again when post-quantum certificates arrive. No public certificate authority issues them yet. Chrome plans to accept them in a new format, Merkle Tree Certificates, through a separate root store from 2027 ([Google](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/), [Cloudflare](https://blog.cloudflare.com/pq-ca-with-mtcs/)). Manual renewal is on its way out anyway: public certificates are limited to 200 days now, and to 47 days from 2029 ([CA/Browser Forum](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)).",
+          "links": [
+            "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/",
+            "https://blog.cloudflare.com/pq-ca-with-mtcs/",
+            "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/"
+          ],
+          "area": "2"
+        },
+        {
+          "id": "2.3",
+          "check": "Search your web and mobile apps for certificate pinning.",
+          "page": "checklist/company/02-website-certificates.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any app pins a certificate or public key. Pinned apps break when the server key changes, so they need an update first.",
+          "links": [],
+          "area": "2"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Login tokens and SSO",
+      "page": "checklist/company/03-login-tokens-and-sso.md",
+      "at_risk": "JWT, OIDC and SAML tokens signed with RSA or EC could be forged. A forged token logs in as any user.",
+      "who_moves_first": "Your identity provider, or you if you issue tokens",
+      "action": "Prepare",
+      "frameworks": {
+        "nist_csf_2": [
+          "PR.AA-01",
+          "PR.AA-03"
+        ],
+        "iso_27001_2022": [
+          "A.5.17",
+          "A.8.5",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "3.1",
+          "check": "Decode the header of one of your access tokens and read the `alg` field.",
+          "page": "checklist/company/03-login-tokens-and-sso.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** it starts with RS, PS or ES, or is EdDSA, Ed25519 or Ed448. Clear if it starts with HS or ML-DSA.",
+          "links": [],
+          "area": "3"
+        },
+        {
+          "id": "3.2",
+          "check": "List how users and staff sign in: Google, Microsoft, Apple, Okta, Auth0, Cognito, SAML.",
+          "page": "checklist/company/03-login-tokens-and-sso.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you use any of them. They sign with RSA or EC. The provider migrates first, then you update libraries and settings.",
+          "links": [],
+          "area": "3"
+        },
+        {
+          "id": "3.3",
+          "check": "List machine credentials that are key pairs: cloud service account keys, CI/CD federation, app and push notification keys, signed webhooks.",
+          "page": "checklist/company/03-login-tokens-and-sso.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any is RSA or EC. Clear for plain API keys and HMAC-signed webhooks, though they still travel over TLS, so area 1 applies.",
+          "links": [],
+          "area": "3"
+        },
+        {
+          "id": "3.4",
+          "check": "Check whether your code hardcodes the token algorithm or the provider's public key.",
+          "page": "checklist/company/03-login-tokens-and-sso.md",
+          "rule": "Impacted more if",
+          "severity": "elevated",
+          "guidance": "**Impacted more if** it does. Code that reads keys from the provider's JWKS endpoint and checks an allowlist of algorithms can switch with a config change.",
+          "links": [],
+          "area": "3"
+        },
+        {
+          "id": "3.5",
+          "check": "Check where tokens travel: cookies, headers, URLs.",
+          "page": "checklist/company/03-login-tokens-and-sso.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** tokens sit in cookies or pass through proxies with header limits. The smallest standard post-quantum signature, ML-DSA-44, is 2,420 bytes against 64 bytes for ES256 ([FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf)). That is about 3.2 KB once encoded in a token, before the header and claims, and ML-DSA-65 comes to about 4.4 KB. A cookie holds about 4 KB ([RFC 6265](https://www.rfc-editor.org/rfc/rfc6265.html#section-6.1)).",
+          "links": [
+            "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+            "https://www.rfc-editor.org/rfc/rfc6265.html#section-6.1"
+          ],
+          "area": "3"
+        },
+        {
+          "id": "3.6",
+          "check": "Check how your JWT library handles a post-quantum key in your provider's key set (JWKS).",
+          "page": "checklist/company/03-login-tokens-and-sso.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** it rejects the whole set. The OpenID Foundation found libraries that fail once a provider adds a post-quantum key, even with the usual RS256 key still present ([OpenID Foundation](https://openid.net/post-quantum-openid-connect/)). Logins would then break on the day your provider adds one.",
+          "links": [
+            "https://openid.net/post-quantum-openid-connect/"
+          ],
+          "area": "3"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Internal network",
+      "page": "checklist/company/04-internal-network.md",
+      "at_risk": "VPN, Wi-Fi, service-to-service TLS, SSH and private certificates carry the same risks as areas 1 and 2.",
+      "who_moves_first": "You and your network vendors",
+      "action": "Now",
+      "frameworks": {
+        "nist_csf_2": [
+          "PR.IR-01",
+          "PR.DS-02"
+        ],
+        "iso_27001_2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "4.1",
+          "check": "Check your VPN, SD-WAN or SASE product for post-quantum key exchange (ML-KEM).",
+          "page": "checklist/company/04-internal-network.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** it is unsupported or not switched on. Ask the vendor which release adds it and whether it is on by default.",
+          "links": [],
+          "area": "4"
+        },
+        {
+          "id": "4.2",
+          "check": "Check OpenSSH versions on servers and clients.",
+          "page": "checklist/company/04-internal-network.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any is older than 9.0, the first release with post-quantum key exchange by default ([OpenSSH](https://www.openssh.org/pq.html)). Since 10.0 that default is ML-KEM. SSH keys of type RSA, ECDSA or Ed25519 are impacted on every version. OpenSSH 10.6 turned on a hybrid post-quantum key type, `ssh-mldsa44-ed25519`, to move to ([release announcement](https://openwall.com/lists/oss-security/2026/10/06/2)). Keys made with the experimental version in 10.4 or 10.5 must be made again.",
+          "links": [
+            "https://www.openssh.org/pq.html",
+            "https://openwall.com/lists/oss-security/2026/10/06/2"
+          ],
+          "area": "4"
+        },
+        {
+          "id": "4.3",
+          "check": "Check Wi-Fi: WPA3 networks and certificate-based logins (802.1X).",
+          "page": "checklist/company/04-internal-network.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you use either. WPA3's handshake relies on elliptic-curve math, and the post-quantum Wi-Fi standard is still being written ([IEEE 802.11bt](https://grouper.ieee.org/groups/802/11/Reports/tgbt_update.htm)). Keep sensitive traffic inside TLS or a VPN.",
+          "links": [
+            "https://grouper.ieee.org/groups/802/11/Reports/tgbt_update.htm"
+          ],
+          "area": "4"
+        },
+        {
+          "id": "4.4",
+          "check": "List internal certificate authorities and service-to-service certificates: Active Directory Certificate Services, mTLS, service mesh, Kubernetes, databases.",
+          "page": "checklist/company/04-internal-network.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you run any. They issue RSA or EC certificates, and nobody else will migrate them for you. Active Directory Certificate Services can now issue ML-DSA certificates on Windows Server 2025, but only from a newly built CA ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview)). Where post-quantum certificates are not possible yet, the NSA advisory says roots should use at least RSA 3072-bit or P-384, with RSA 2048 only where legacy systems need it ([NSA advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)).",
+          "links": [
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview",
+            "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+          ],
+          "area": "4"
+        },
+        {
+          "id": "4.5",
+          "check": "List long-lived keys: SSH host keys, deploy keys, root CA keys, API signing keys.",
+          "page": "checklist/company/04-internal-network.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any has no owner and no rotation process. Those are the keys that get forgotten.",
+          "links": [],
+          "area": "4"
+        },
+        {
+          "id": "4.6",
+          "check": "Check the IKEv2 settings of your IPsec tunnels, including site-to-site links to cloud providers and partners.",
+          "page": "checklist/company/04-internal-network.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** they use only classical Diffie-Hellman groups, as most do. Traffic recorded today could be read later. IKEv2 can add a post-quantum key exchange next to the classical one ([RFC 9370](https://www.rfc-editor.org/rfc/rfc9370.html)). The ML-KEM version of that is approved, but as of the review date not yet published as an RFC ([IETF](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/)). Devices that cannot do this yet can mix a post-quantum preshared key into the exchange, at the cost of distributing those keys ([RFC 8784](https://www.rfc-editor.org/rfc/rfc8784.html)). Ask each vendor, including your cloud VPN gateway, which it supports.",
+          "links": [
+            "https://www.rfc-editor.org/rfc/rfc9370.html",
+            "https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/",
+            "https://www.rfc-editor.org/rfc/rfc8784.html"
+          ],
+          "area": "4"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Stored data and backups",
+      "page": "checklist/company/05-stored-data-and-backups.md",
+      "at_risk": "Data encrypted to an RSA or EC public key could be opened if that key breaks.",
+      "who_moves_first": "You",
+      "action": "Now",
+      "frameworks": {
+        "nist_csf_2": [
+          "PR.DS-01",
+          "PR.DS-11"
+        ],
+        "iso_27001_2022": [
+          "A.8.13",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "5.1",
+          "check": "List data that must stay secret for years: customer records, contracts, health or financial data, source code, credentials.",
+          "page": "checklist/company/05-stored-data-and-backups.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any of it has crossed a network or sits in backups protected by RSA or EC. The NSA warns that adversaries are already collecting encrypted data to decrypt later ([NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)).",
+          "links": [
+            "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+          ],
+          "area": "5"
+        },
+        {
+          "id": "5.2",
+          "check": "Check how backups and archives are encrypted.",
+          "page": "checklist/company/05-stored-data-and-backups.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** they are encrypted to an RSA or EC public key, as most PGP setups are. Clear if they use AES-256 with a symmetric key kept in a key manager.",
+          "links": [],
+          "area": "5"
+        },
+        {
+          "id": "5.3",
+          "check": "Check your key manager or HSM for asymmetric keys.",
+          "page": "checklist/company/05-stored-data-and-backups.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** it holds RSA or EC keys for signing or key wrapping. Also confirm it supports ML-KEM and ML-DSA. HSM vendors are adding them through firmware ([Thales](https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption), [Entrust](https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program)). If you need FIPS-validated cryptography, ask for the validation certificate too. Algorithm support alone is not validation.",
+          "links": [
+            "https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption",
+            "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program"
+          ],
+          "area": "5"
+        },
+        {
+          "id": "5.4",
+          "check": "Search your code for public-key encryption of fields, files or secrets: RSA-OAEP, ECIES, sealed secrets, client-side or end-to-end encryption.",
+          "page": "checklist/company/05-stored-data-and-backups.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you find any.",
+          "links": [],
+          "area": "5"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Signing: code, updates, documents",
+      "page": "checklist/company/06-signing.md",
+      "at_risk": "Forged signatures would let attackers ship malicious updates or fake signed records under your name.",
+      "who_moves_first": "You and your signing platforms",
+      "action": "Prepare",
+      "frameworks": {
+        "nist_csf_2": [
+          "PR.PS-02",
+          "PR.PS-06"
+        ],
+        "iso_27001_2022": [
+          "A.5.33",
+          "A.8.24",
+          "A.8.25"
+        ]
+      },
+      "checks": [
+        {
+          "id": "6.1",
+          "check": "List everything you sign: releases, installers, containers, packages, firmware, auto-updates.",
+          "page": "checklist/company/06-signing.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you sign anything. Most signing uses RSA or EC today.",
+          "links": [],
+          "area": "6"
+        },
+        {
+          "id": "6.2",
+          "check": "Check whether the verification key is built into products you already shipped.",
+          "page": "checklist/company/06-signing.md",
+          "rule": "Impacted heavily if",
+          "severity": "high",
+          "guidance": "**Impacted heavily if** an update cannot change it. The NSA singles out firmware signing and hardware roots of trust because they are hard to change after purchase ([NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)).",
+          "links": [
+            "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+          ],
+          "area": "6"
+        },
+        {
+          "id": "6.3",
+          "check": "List documents and records that depend on digital signatures: e-signed contracts, signed PDFs, invoices, audit logs, timestamps.",
+          "page": "checklist/company/06-signing.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** they must stay verifiable for years. If the algorithm breaks, a forged signature looks the same as a real one. Ask your e-signature provider how it will re-sign or timestamp old records.",
+          "links": [],
+          "area": "6"
+        },
+        {
+          "id": "6.4",
+          "check": "List signing you depend on but do not control: app stores, package registries, operating system updates.",
+          "page": "checklist/company/06-signing.md",
+          "rule": "Impacted, but not yours to fix",
+          "severity": "info",
+          "guidance": "**Impacted, but not yours to fix.** Track each platform's migration.",
+          "links": [],
+          "area": "6"
+        },
+        {
+          "id": "6.5",
+          "check": "Choose the post-quantum algorithm each signing key from 6.1 will move to, and check that your signing system can hold it.",
+          "page": "checklist/company/06-signing.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you have not chosen. ML-DSA is the general choice ([FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf)). For software and firmware, CNSA 2.0 approves the hash-based LMS and XMSS ([NIST SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final)) and also allows ML-DSA-87 ([NSA](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF)). SLH-DSA is a hash-based option with much larger signatures ([FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)). LMS and XMSS are stateful: reusing a one-time key breaks them, so they need a hardware module or signing service that tracks state, and backups that cannot roll it back. See [post-quantum algorithms at a glance](../algorithms.md).",
+          "links": [
+            "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+            "https://csrc.nist.gov/pubs/sp/800/208/final",
+            "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
+            "https://csrc.nist.gov/pubs/fips/205/final"
+          ],
+          "area": "6"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Email and DNS",
+      "page": "checklist/company/07-email-and-dns.md",
+      "at_risk": "DKIM and DNSSEC sign with RSA or EC. Encrypted mail (S/MIME, PGP) can be recorded and read later.",
+      "who_moves_first": "Mail and DNS providers. Post-quantum standards for encrypted mail are final, but DKIM and DNSSEC are still drafts",
+      "action": "Track",
+      "frameworks": {
+        "nist_csf_2": [
+          "PR.DS-02"
+        ],
+        "iso_27001_2022": [
+          "A.5.14",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "7.1",
+          "check": "Look up your DKIM record in DNS (`selector._domainkey.yourdomain.com`).",
+          "page": "checklist/company/07-email-and-dns.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** it shows `k=rsa`, `k=ed25519`, or no `k` tag, which means RSA ([RFC 6376](https://www.rfc-editor.org/rfc/rfc6376.html#section-3.6.1)). That covers nearly every domain. Post-quantum DKIM is still an IETF draft ([DKIM2](https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-spec/)), so track it. If your key is 1024-bit, move to 2048-bit now ([RFC 8301](https://www.rfc-editor.org/rfc/rfc8301.html#section-3.2)).",
+          "links": [
+            "https://www.rfc-editor.org/rfc/rfc6376.html#section-3.6.1",
+            "https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-spec/",
+            "https://www.rfc-editor.org/rfc/rfc8301.html#section-3.2"
+          ],
+          "area": "7"
+        },
+        {
+          "id": "7.2",
+          "check": "Check whether your domains use DNSSEC.",
+          "page": "checklist/company/07-email-and-dns.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** yes. DNSSEC signs with RSA or elliptic-curve keys. A post-quantum algorithm, ML-DSA-44, now has a DNSSEC number and one large resolver checks it, but it is still a draft and no production-ready path exists yet ([Cloudflare](https://blog.cloudflare.com/post-quantum-dnssec-1111/), [Akamai](https://www.akamai.com/blog/security/pqc-migration-deadline-dns-estate)). Keep DNSSEC on and track it.",
+          "links": [
+            "https://blog.cloudflare.com/post-quantum-dnssec-1111/",
+            "https://www.akamai.com/blog/security/pqc-migration-deadline-dns-estate"
+          ],
+          "area": "7"
+        },
+        {
+          "id": "7.3",
+          "check": "Check whether anyone uses S/MIME or PGP for encrypted mail.",
+          "page": "checklist/company/07-email-and-dns.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** yes. Encrypted mail recorded today could be opened later. Post-quantum versions of both are now standards ([RFC 9980](https://www.rfc-editor.org/info/rfc9980) for OpenPGP, [RFC 9936](https://www.rfc-editor.org/info/rfc9936) for S/MIME), so ask when your mail tools will support them.",
+          "links": [
+            "https://www.rfc-editor.org/info/rfc9980",
+            "https://www.rfc-editor.org/info/rfc9936"
+          ],
+          "area": "7"
+        },
+        {
+          "id": "7.4",
+          "check": "Check what goes out by email that must stay secret for years: contracts, credentials, personal data.",
+          "page": "checklist/company/07-email-and-dns.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any does. You cannot control how mail is encrypted between servers, so move the most sensitive exchanges to another channel.",
+          "links": [],
+          "area": "7"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Passkeys and security keys",
+      "page": "checklist/company/08-passkeys-and-security-keys.md",
+      "at_risk": "Login hardware signs with EC keys, and most hardware keys cannot be upgraded.",
+      "who_moves_first": "Vendors, then you replace hardware",
+      "action": "Track",
+      "frameworks": {
+        "nist_csf_2": [
+          "PR.AA-01",
+          "PR.AA-03"
+        ],
+        "iso_27001_2022": [
+          "A.5.17",
+          "A.8.5"
+        ]
+      },
+      "checks": [
+        {
+          "id": "8.1",
+          "check": "Count the hardware security keys, smart cards and badges used for login.",
+          "page": "checklist/company/08-passkeys-and-security-keys.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you have any. Most cannot take a firmware update. YubiKeys, for example, cannot ([Yubico](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html)). A key that only supports today's algorithms will need replacing. Keep using it until then. It still beats passwords and SMS codes.",
+          "links": [
+            "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html"
+          ],
+          "area": "8"
+        },
+        {
+          "id": "8.2",
+          "check": "Check planned purchases of keys, cards or badge readers.",
+          "page": "checklist/company/08-passkeys-and-security-keys.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** an order is about to go out for hardware without post-quantum support. It will be in service for years. The first post-quantum security keys are only in public beta ([Yubico](https://www.yubico.com/pqc-beta-program)).",
+          "links": [
+            "https://www.yubico.com/pqc-beta-program"
+          ],
+          "area": "8"
+        },
+        {
+          "id": "8.3",
+          "check": "Check whether your product's login accepts passkeys.",
+          "page": "checklist/company/08-passkeys-and-security-keys.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** yes, at low urgency. Passkeys use ES256 by default. A recorded passkey login is useless to an attacker. The risk is a leaked table of public keys used to forge logins later ([Corbado](https://www.corbado.com/blog/are-passkeys-quantum-safe)).",
+          "links": [
+            "https://www.corbado.com/blog/are-passkeys-quantum-safe"
+          ],
+          "area": "8"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Devices and embedded hardware",
+      "page": "checklist/company/09-devices-and-embedded-hardware.md",
+      "at_risk": "IoT, industrial gear, smart cards and TPMs have algorithms built in. Many can only be fixed by replacement.",
+      "who_moves_first": "You and your hardware vendors",
+      "action": "Prepare",
+      "frameworks": {
+        "nist_csf_2": [
+          "ID.AM-01",
+          "ID.AM-08",
+          "PR.PS-03",
+          "PR.IR-01"
+        ],
+        "iso_27001_2022": [
+          "A.5.9",
+          "A.8.22",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "9.1",
+          "check": "List devices you ship or operate that hold their own keys or certificates: IoT, payment terminals, cameras, routers, industrial controllers.",
+          "page": "checklist/company/09-devices-and-embedded-hardware.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you have any.",
+          "links": [],
+          "area": "9"
+        },
+        {
+          "id": "9.2",
+          "check": "For each device type, check whether a remote update can change its cryptography, including the secure boot key.",
+          "page": "checklist/company/09-devices-and-embedded-hardware.md",
+          "rule": "Impacted heavily if",
+          "severity": "high",
+          "guidance": "**Impacted heavily if** not. The fix is replacing the hardware, and the NSA tells operators to plan for that ([NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)).",
+          "links": [
+            "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+          ],
+          "area": "9"
+        },
+        {
+          "id": "9.3",
+          "check": "Check how long each device stays in service.",
+          "page": "checklist/company/09-devices-and-embedded-hardware.md",
+          "rule": "Impacted heavily if",
+          "severity": "high",
+          "guidance": "**Impacted heavily if** it will be in the field for many years. NIST will deprecate RSA and EC after 2030 and disallow them after 2035 in U.S. federal use ([NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)).",
+          "links": [
+            "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+          ],
+          "area": "9"
+        },
+        {
+          "id": "9.4",
+          "check": "Check the TPMs and secure elements in servers, laptops and devices.",
+          "page": "checklist/company/09-devices-and-embedded-hardware.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** the chips predate post-quantum support. The TPM 2.0 specification added ML-KEM and ML-DSA only in March 2026, in version 1.85 ([TCG](https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks)), so chips already in service generally predate it. Ask the manufacturer whether firmware can add them.",
+          "links": [
+            "https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks"
+          ],
+          "area": "9"
+        },
+        {
+          "id": "9.5",
+          "check": "For each device from 9.2 that cannot be upgraded, set a replacement date and limit its exposure until then.",
+          "page": "checklist/company/09-devices-and-embedded-hardware.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any has no replacement date. U.S. federal agencies must identify systems that cannot support post-quantum or hybrid cryptography and give them priority for replacement or decommissioning ([OMB](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)). Until then, keep such devices off the internet and untrusted networks, and carry their traffic through a gateway or tunnel that supports post-quantum key exchange. That protects their traffic in transit, not their own keys and signatures.",
+          "links": [
+            "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf"
+          ],
+          "area": "9"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Vendors and SaaS",
+      "page": "checklist/company/10-vendors-and-saas.md",
+      "at_risk": "Your data crosses their encryption, tokens and storage. Their gaps become yours.",
+      "who_moves_first": "Vendors, pushed by you",
+      "action": "Now",
+      "frameworks": {
+        "nist_csf_2": [
+          "ID.AM-04",
+          "GV.SC-04",
+          "GV.SC-05",
+          "GV.SC-07"
+        ],
+        "iso_27001_2022": [
+          "A.5.19",
+          "A.5.20",
+          "A.5.21",
+          "A.5.22"
+        ]
+      },
+      "checks": [
+        {
+          "id": "10.1",
+          "check": "List vendors that store or process sensitive data: cloud, CRM, payroll, payments, support, analytics, AI tools.",
+          "page": "checklist/company/10-vendors-and-saas.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any of them holds data that must stay secret for years. Start with those.",
+          "links": [],
+          "area": "10"
+        },
+        {
+          "id": "10.2",
+          "check": "Ask each one two questions. Do your endpoints support post-quantum key exchange today? What is your date for post-quantum signatures?",
+          "page": "checklist/company/10-vendors-and-saas.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** a vendor has no answer or no date. In January 2026, CISA found that cloud and web products had largely added post-quantum key exchange but not yet post-quantum signatures ([CISA](https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards)).",
+          "links": [
+            "https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards"
+          ],
+          "area": "10"
+        },
+        {
+          "id": "10.3",
+          "check": "Check the API clients and SDKs you use to call them.",
+          "page": "checklist/company/10-vendors-and-saas.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** they run on TLS libraries without ML-KEM. A vendor's support only helps if your side can negotiate it too.",
+          "links": [],
+          "area": "10"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Crypto assets",
+      "page": "checklist/company/11-crypto-assets.md",
+      "at_risk": "Wallets are EC keys. A break would let attackers move funds, and transfers cannot be reversed.",
+      "who_moves_first": "Each chain's developers, then every key holder",
+      "action": "Track",
+      "frameworks": {
+        "nist_csf_2": [
+          "ID.RA-01",
+          "PR.DS-01"
+        ],
+        "iso_27001_2022": [
+          "A.8.8",
+          "A.8.24"
+        ]
+      },
+      "checks": [
+        {
+          "id": "11.1",
+          "check": "Check whether the company holds crypto: treasury, payment wallets, customer custody.",
+          "page": "checklist/company/11-crypto-assets.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** yes. Wallets are EC keys, and a stolen transfer cannot be reversed.",
+          "links": [],
+          "area": "11"
+        },
+        {
+          "id": "11.2",
+          "check": "Check whether any wallet reuses addresses, has spent from them before, or holds coins in Taproot addresses (starting `bc1p`).",
+          "page": "checklist/company/11-crypto-assets.md",
+          "rule": "Impacted more if",
+          "severity": "elevated",
+          "guidance": "**Impacted more if** yes. On most Bitcoin addresses, spending reveals the public key. Taproot addresses show it from the start, with no spend needed. Sharing an extended public key (xpub) with a service also reveals public keys. An exposed public key is what an attacker needs ([BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)).",
+          "links": [
+            "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+          ],
+          "area": "11"
+        },
+        {
+          "id": "11.3",
+          "check": "Ask your custodian or wallet provider for its migration plan.",
+          "page": "checklist/company/11-crypto-assets.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** it has none. Each chain must upgrade its own protocol, and holders must then move coins to new address types. Bitcoin's leading proposal, BIP-360 (Pay-to-Merkle-Root), is still a draft and does not yet add post-quantum signatures ([BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)). A second draft, BIP-361, would later restrict spending from old address types ([BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki)).",
+          "links": [
+            "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+            "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"
+          ],
+          "area": "11"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Compliance and contracts",
+      "page": "checklist/company/12-compliance-and-contracts.md",
+      "at_risk": "Governments and standards bodies have set migration timelines, and they flow down to suppliers.",
+      "who_moves_first": "You",
+      "action": "Now",
+      "frameworks": {
+        "nist_csf_2": [
+          "GV.OC-03",
+          "GV.SC-05"
+        ],
+        "iso_27001_2022": [
+          "A.5.31"
+        ]
+      },
+      "checks": [
+        {
+          "id": "12.1",
+          "check": "Check whether you run or supply U.S. national security systems, sell to federal agencies, or supply federal contractors.",
+          "page": "checklist/company/12-compliance-and-contracts.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** yes. Each has its own dates: see [which deadlines apply to you](../../README.md#which-deadlines-apply-to-you). National security systems follow CNSA 2.0. From January 1, 2027, contracts must require that products used in them implement post-quantum cryptography or can be updated to ([NIAP](https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf)), and CNSA 2.0 is required by December 31, 2031 unless an exception applies ([NSA](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF)). For federal agencies, Executive Order 14412 and OMB memo M-26-15 set December 31, 2030 for post-quantum key exchange and December 31, 2031 for signatures, but only for high-value assets and high-impact systems ([White House](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/), [OMB](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)). For contractors, the order calls for a rule with a December 31, 2030 date, which had not been proposed as of the review date. Read the current dates at the source.",
+          "links": [
+            "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+            "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
+            "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+            "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf"
+          ],
+          "area": "12"
+        },
+        {
+          "id": "12.2",
+          "check": "If you supply national security systems, check which strength level you ship.",
+          "page": "checklist/company/12-compliance-and-contracts.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you only offer the web default. CNSA 2.0 asks for the highest parameter sets, ML-KEM-1024 and ML-DSA-87, which is stricter than the X25519MLKEM768 common on the web ([NSA](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF)).",
+          "links": [
+            "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF"
+          ],
+          "area": "12"
+        },
+        {
+          "id": "12.3",
+          "check": "Check which other regimes apply to you.",
+          "page": "checklist/company/12-compliance-and-contracts.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any does: the UK's [NCSC migration timelines](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines), the EU's [post-quantum roadmap](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography), or PCI DSS, whose requirement 12.3.3 has required an up-to-date inventory of the cipher suites and protocols in use, reviewed every year, since March 31, 2025 ([requirement text, PCI SSC slides](https://www.pcisecuritystandards.org/wp-content/uploads/2024/10/Day-1_T2_7_PCI-DSS-v4.0_FINAL.pdf)).",
+          "links": [
+            "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+            "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+            "https://www.pcisecuritystandards.org/wp-content/uploads/2024/10/Day-1_T2_7_PCI-DSS-v4.0_FINAL.pdf"
+          ],
+          "area": "12"
+        },
+        {
+          "id": "12.4",
+          "check": "Search customer contracts and security questionnaires for cryptography clauses.",
+          "page": "checklist/company/12-compliance-and-contracts.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** they reference NIST or FIPS standards. NIST's schedule to deprecate RSA and EC after 2030 and disallow them after 2035 then applies to you ([NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)).",
+          "links": [
+            "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+          ],
+          "area": "12"
+        },
+        {
+          "id": "12.5",
+          "check": "Check whether customers have asked for your post-quantum plan.",
+          "page": "checklist/company/12-compliance-and-contracts.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** you sell to other companies. You are a vendor on someone else's checklist, so have a short written answer ready.",
+          "links": [],
+          "area": "12"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Emergency plan",
+      "page": "checklist/company/13-emergency-plan.md",
+      "at_risk": "If a working attack becomes public, you may need to rotate keys and switch algorithms fast.",
+      "who_moves_first": "You",
+      "action": "Now",
+      "frameworks": {
+        "nist_csf_2": [
+          "ID.IM-04",
+          "RS.MA-01"
+        ],
+        "iso_27001_2022": [
+          "A.5.24",
+          "A.5.26",
+          "A.5.29"
+        ]
+      },
+      "checks": [
+        {
+          "id": "13.1",
+          "check": "Name who can order an emergency rotation of keys and certificates, and how to reach them.",
+          "page": "checklist/company/13-emergency-plan.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** nobody is named.",
+          "links": [],
+          "area": "13"
+        },
+        {
+          "id": "13.2",
+          "check": "Time one rotation end to end: a TLS certificate, a token signing key, an SSH host key.",
+          "page": "checklist/company/13-emergency-plan.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** any of them needs a code release or a manual process nobody has practiced.",
+          "links": [],
+          "area": "13"
+        },
+        {
+          "id": "13.3",
+          "check": "Check whether algorithms are set in configuration or hardcoded.",
+          "page": "checklist/company/13-emergency-plan.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** switching needs a rebuild. The group that reviewed the recent research advises building systems so schemes can be replaced quickly ([CIRG](https://cirg.org/statements/1/)).",
+          "links": [
+            "https://cirg.org/statements/1/"
+          ],
+          "area": "13"
+        },
+        {
+          "id": "13.4",
+          "check": "Write down what you would switch off or lock down first if a working attack is published.",
+          "page": "checklist/company/13-emergency-plan.md",
+          "rule": "Impacted if",
+          "severity": "normal",
+          "guidance": "**Impacted if** there is no list. Examples: force everyone to log in again, pause high-value signing, take exposed admin panels offline. One expert reading of the NSA advisory recommends planning for attacks that improve quickly ([analysis](https://words.filippo.io/nsa-advisory/)).",
+          "links": [
+            "https://words.filippo.io/nsa-advisory/"
+          ],
+          "area": "13"
+        }
+      ]
+    }
+  ],
+  "personal": {
+    "page": "checklist/personal.md",
+    "intro": "Most personal protection arrives through software updates, so this list is short. Changing your passwords does not help here.",
+    "checks": [
+      {
+        "id": "P1",
+        "check": "Turn on automatic updates for your phone, computer and browser.",
+        "page": "checklist/personal.md",
+        "rule": null,
+        "severity": "info",
+        "guidance": "Current Chrome, Edge and Firefox, and Safari on iOS 26 or macOS Tahoe 26 and later, already use post-quantum key exchange when a site supports it ([support table](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)).",
+        "links": [
+          "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
+        ]
+      },
+      {
+        "id": "P2",
+        "check": "If you hold crypto in your own wallet, do not reuse addresses, and do not keep large amounts where the public key is already visible on-chain.",
+        "page": "checklist/personal.md",
+        "rule": null,
+        "severity": "info",
+        "guidance": "That means a Bitcoin address you have spent from, a Taproot address (starting `bc1p`), or an Ethereum account that has sent a transaction ([BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)). This is the highest personal exposure. A broken key would mean funds moved with no way to reverse it.",
+        "links": [
+          "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+        ]
+      },
+      {
+        "id": "P3",
+        "check": "Ignore urgent messages telling you to move funds to a \"quantum-safe\" wallet, install software or type in your seed phrase.",
+        "page": "checklist/personal.md",
+        "rule": null,
+        "severity": "info",
+        "guidance": "Treat them as scams. A real migration will come from your wallet maker and the chain itself.",
+        "links": []
+      },
+      {
+        "id": "P4",
+        "check": "Use a messaging app with post-quantum encryption for sensitive conversations.",
+        "page": "checklist/personal.md",
+        "rule": null,
+        "severity": "info",
+        "guidance": "Signal ([PQXDH](https://signal.org/blog/pqxdh/), [SPQR](https://signal.org/blog/spqr/)) and [iMessage](https://security.apple.com/blog/imessage-pq3/) already have it once both people have updated. For iMessage this covers iMessage chats only, not SMS or RCS.",
+        "links": [
+          "https://signal.org/blog/pqxdh/",
+          "https://signal.org/blog/spqr/",
+          "https://security.apple.com/blog/imessage-pq3/"
+        ]
+      },
+      {
+        "id": "P5",
+        "check": "Stop emailing things that must stay private for years: ID scans, medical records, passwords.",
+        "page": "checklist/personal.md",
+        "rule": null,
+        "severity": "info",
+        "guidance": "You cannot control how email is encrypted in transit, and recorded mail could be opened later.",
+        "links": []
+      },
+      {
+        "id": "P6",
+        "check": "Keep using your passkeys and hardware security key.",
+        "page": "checklist/personal.md",
+        "rule": null,
+        "severity": "info",
+        "guidance": "They are still far safer than passwords and SMS codes. Replace a hardware key when your accounts support post-quantum ones.",
+        "links": []
+      },
+      {
+        "id": "P7",
+        "check": "Check that your home router still receives updates.",
+        "page": "checklist/personal.md",
+        "rule": null,
+        "severity": "info",
+        "guidance": "A device that no longer gets updates will never be fixed. Replace it.",
+        "links": []
+      }
+    ]
+  },
+  "not_impacted": {
+    "page": "checklist/not-impacted.md",
+    "items": [
+      "AES-256 encryption of disks, databases and files, when the key itself is symmetric",
+      "Password hashing: bcrypt, scrypt, Argon2",
+      "HMAC-signed tokens and cookies, including HS256 JWTs and the session cookies of most web frameworks",
+      "Random session IDs, API keys and GUIDs, which are values looked up in a database",
+      "SHA-2 and SHA-3 hashes and checksums, but not SHA-1, which NIST disallows after 2030 for other reasons ([NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf))",
+      "Authenticator app codes (TOTP)",
+      "**Smaller sizes are fine for NIST, but not for national security systems.** NIST accepts AES-128 and SHA-256. The NSA's suite for national security systems, CNSA 2.0, requires AES-256 and SHA-384 or SHA-512 ([NSA](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF)). If you supply those systems, AES-128, SHA-256 and HS256 are on your list too, and SHA-3 is limited to narrow uses.",
+      "**All of these still travel over TLS,** so [area 1, web traffic encryption](company/01-web-traffic-encryption.md) applies to them in transit."
+    ]
+  },
+  "sources": [
+    {
+      "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems, NSA, December 2, 2026",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    },
+    {
+      "title": "Immediate Actions to Push Toward Post-Quantum, NSA advisory (PDF)",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+    },
+    {
+      "title": "Filippo Valsorda's analysis",
+      "url": "https://words.filippo.io/nsa-advisory/"
+    },
+    {
+      "title": "The Next Web",
+      "url": "https://thenextweb.com/news/nsa-encryption-guidance-elliptic-curves-rsa-bitcoin"
+    },
+    {
+      "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities, ONCD, NSA and CISA, December 2, 2026",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+    },
+    {
+      "title": "Joint statement on transition to post-quantum cryptography, eight technology companies, December 2, 2026",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    },
+    {
+      "title": "Initial assessment of Anthropic's findings on lattice cryptography, Cryptography Incident Review Group, November 30, 2026",
+      "url": "https://cirg.org/statements/1/"
+    },
+    {
+      "title": "Statement on recent post-quantum cryptography research, UK NCSC, December 1, 2026",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+    },
+    {
+      "title": "NIST IR 8547, Transition to Post-Quantum Cryptography Standards, final, October 2026 (PDF)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+    },
+    {
+      "title": "CNSA 2.0 FAQ, NSA (PDF)",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF"
+    },
+    {
+      "title": "Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks, White House, June 22, 2026",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/"
+    },
+    {
+      "title": "OMB memo M-26-15, Execution of the Migration to Post-Quantum Cryptography, June 24, 2026 (PDF)",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf"
+    },
+    {
+      "title": "NIAP Policy Letter #33, post-quantum requirements in national security system contracts, August 2026 (PDF)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf"
+    },
+    {
+      "title": "Timelines for migration to post-quantum cryptography, UK NCSC",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    },
+    {
+      "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, EU Member States (NIS Cooperation Group), June 2025",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography"
+    },
+    {
+      "title": "PCI DSS requirement 12.3.3, quoted in a Swedbank case study, PCI SSC event slides, 2024 (PDF)",
+      "url": "https://www.pcisecuritystandards.org/wp-content/uploads/2024/10/Day-1_T2_7_PCI-DSS-v4.0_FINAL.pdf"
+    },
+    {
+      "title": "Post-quantum product categories, CISA, January 2026",
+      "url": "https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards"
+    },
+    {
+      "title": "FIPS 203, ML-KEM, NIST",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "title": "FIPS 205, SLH-DSA, NIST",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final"
+    },
+    {
+      "title": "NIST SP 800-208, LMS and XMSS",
+      "url": "https://csrc.nist.gov/pubs/sp/800/208/final"
+    },
+    {
+      "title": "its revision in progress, NIST",
+      "url": "https://csrc.nist.gov/projects/stateful-hash-based-signatures"
+    },
+    {
+      "title": "NIST selects HQC as a backup to ML-KEM, March 2025",
+      "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption"
+    },
+    {
+      "title": "CycloneDX cryptography bill of materials (CBOM)",
+      "url": "https://cyclonedx.org/capabilities/cbom/"
+    },
+    {
+      "title": "CBOMkit",
+      "url": "https://github.com/cbomkit/cbomkit"
+    },
+    {
+      "title": "cdxgen",
+      "url": "https://github.com/cdxgen/cdxgen"
+    },
+    {
+      "title": "testssl.sh",
+      "url": "https://github.com/testssl/testssl.sh"
+    },
+    {
+      "title": "sslscan",
+      "url": "https://github.com/rbsec/sslscan"
+    },
+    {
+      "title": "sslyze",
+      "url": "https://github.com/nabla-c0d3/sslyze"
+    },
+    {
+      "title": "ssh-audit",
+      "url": "https://github.com/jtesta/ssh-audit"
+    },
+    {
+      "title": "RFC 10024, X25519MLKEM768 hybrid key agreement for TLS 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc10024.html"
+    },
+    {
+      "title": "RFC 9851, no post-quantum cryptography for TLS 1.2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9851.html"
+    },
+    {
+      "title": "Post-quantum key exchange to origin servers, Cloudflare, September 2026",
+      "url": "https://blog.cloudflare.com/automatic-key-exchange-for-origins/"
+    },
+    {
+      "title": "post-quantum support by browser and library, Cloudflare",
+      "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
+    },
+    {
+      "title": "Post-quantum TLS on AWS load balancers, AWS, November 2025",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2025/11/network-load-balancers-post-quantum-key-exchange-tls"
+    },
+    {
+      "title": "load balancer TLS policies, AWS",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html"
+    },
+    {
+      "title": "Chrome's plan for post-quantum certificates, Google, February 2026",
+      "url": "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/"
+    },
+    {
+      "title": "a post-quantum CA with Merkle Tree Certificates, Cloudflare",
+      "url": "https://blog.cloudflare.com/pq-ca-with-mtcs/"
+    },
+    {
+      "title": "Ballot SC-081v3, shorter certificate lifetimes, CA/Browser Forum, April 2025",
+      "url": "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/"
+    },
+    {
+      "title": "FIPS 204, ML-DSA signature standard, NIST (PDF)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf"
+    },
+    {
+      "title": "RFC 6265, cookie size limits",
+      "url": "https://www.rfc-editor.org/rfc/rfc6265.html#section-6.1"
+    },
+    {
+      "title": "Post-quantum OpenID Connect and JWT library support, OpenID Foundation, September 2026",
+      "url": "https://openid.net/post-quantum-openid-connect/"
+    },
+    {
+      "title": "OpenSSH post-quantum page",
+      "url": "https://www.openssh.org/pq.html"
+    },
+    {
+      "title": "OpenSSH 10.6 release announcement, October 2026",
+      "url": "https://openwall.com/lists/oss-security/2026/10/06/2"
+    },
+    {
+      "title": "RFC 9370, multiple key exchanges in IKEv2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9370.html"
+    },
+    {
+      "title": "RFC 8784, post-quantum preshared keys in IKEv2",
+      "url": "https://www.rfc-editor.org/rfc/rfc8784.html"
+    },
+    {
+      "title": "ML-KEM in IKEv2 draft, IETF",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/"
+    },
+    {
+      "title": "IEEE 802.11bt post-quantum Wi-Fi task group",
+      "url": "https://grouper.ieee.org/groups/802/11/Reports/tgbt_update.htm"
+    },
+    {
+      "title": "ML-DSA certificates in Active Directory Certificate Services, Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview"
+    },
+    {
+      "title": "Luna HSM post-quantum firmware, Thales",
+      "url": "https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption"
+    },
+    {
+      "title": "nShield HSM post-quantum algorithm validation, Entrust",
+      "url": "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program"
+    },
+    {
+      "title": "TPM 2.0 specification adds ML-KEM and ML-DSA, Trusted Computing Group, March 2026",
+      "url": "https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks"
+    },
+    {
+      "title": "YubiKey firmware overview, Yubico",
+      "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html"
+    },
+    {
+      "title": "post-quantum YubiKey beta, Yubico",
+      "url": "https://www.yubico.com/pqc-beta-program"
+    },
+    {
+      "title": "Are passkeys quantum-safe?, Corbado",
+      "url": "https://www.corbado.com/blog/are-passkeys-quantum-safe"
+    },
+    {
+      "title": "RFC 6376, DKIM key type default",
+      "url": "https://www.rfc-editor.org/rfc/rfc6376.html#section-3.6.1"
+    },
+    {
+      "title": "RFC 8301, DKIM key sizes",
+      "url": "https://www.rfc-editor.org/rfc/rfc8301.html#section-3.2"
+    },
+    {
+      "title": "DKIM2 draft, IETF",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-spec/"
+    },
+    {
+      "title": "RFC 9980, post-quantum OpenPGP",
+      "url": "https://www.rfc-editor.org/info/rfc9980"
+    },
+    {
+      "title": "RFC 9936, ML-KEM in CMS for S/MIME",
+      "url": "https://www.rfc-editor.org/info/rfc9936"
+    },
+    {
+      "title": "Post-quantum DNSSEC validation on 1.1.1.1, Cloudflare",
+      "url": "https://blog.cloudflare.com/post-quantum-dnssec-1111/"
+    },
+    {
+      "title": "DNSSEC migration status, Akamai",
+      "url": "https://www.akamai.com/blog/security/pqc-migration-deadline-dns-estate"
+    },
+    {
+      "title": "BIP-360, Pay-to-Merkle-Root",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+    },
+    {
+      "title": "BIP-361, post-quantum migration and legacy signature sunset",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"
+    },
+    {
+      "title": "Signal PQXDH, September 2023",
+      "url": "https://signal.org/blog/pqxdh/"
+    },
+    {
+      "title": "Signal SPQR, October 2025",
+      "url": "https://signal.org/blog/spqr/"
+    },
+    {
+      "title": "iMessage PQ3, Apple Security Research, February 2024",
+      "url": "https://security.apple.com/blog/imessage-pq3/"
+    }
+  ]
+}

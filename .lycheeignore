@@ -1,0 +1,10 @@
+# These sites refuse automated requests (HTTP 403), so they cannot be checked
+# from CI. Check them by hand when reviewing the checklist.
+^https://www\.nsa\.gov/
+^https://media\.defense\.gov/
+^https://www\.akamai\.com/
+^https://www\.entrust\.com/
+^https://www\.cisa\.gov/
+# Links to this repository's own GitHub pages, which only exist once published.
+^https://github\.com/adamshamos/post-quantum-rsa-checklist/
+^https://raw\.githubusercontent\.com/adamshamos/post-quantum-rsa-checklist/

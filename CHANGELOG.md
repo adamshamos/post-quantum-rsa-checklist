@@ -1,0 +1,9 @@
+# Changelog
+
+Newest first. The date of the top entry is the checklist's version and its last-reviewed date. Check IDs are never renumbered or reused, so a removed check is listed here with its ID.
+
+## 2026-12-03
+
+- First public version: 14 company impact areas with 61 checks, 7 personal checks, a guide to the post-quantum algorithms, what you can likely rule out, and sources.
+- Covers the NSA advisory and the joint statements of December 2, 2026, the CIRG and NCSC assessments of the lattice research, Executive Order 14412 and OMB memo M-26-15, and standards and product changes through November 2026.
+- Each check has a severity, each area maps to NIST CSF 2.0 and ISO/IEC 27001:2022, and `checklist.json` has a JSON Schema.

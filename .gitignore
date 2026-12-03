@@ -1,0 +1,17 @@
+# Findings from running the checklist. They describe real systems: never commit them.
+/reports/
+pq-findings.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Tooling
+node_modules/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

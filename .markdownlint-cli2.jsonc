@@ -1,0 +1,7 @@
+{
+  "config": {
+    // Prose lines are not wrapped.
+    "MD013": false
+  },
+  "ignores": ["node_modules/**", "reports/**"]
+}
