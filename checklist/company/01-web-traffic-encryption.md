@@ -10,7 +10,7 @@
 
 - [ ] **1.1** Open your site in Chrome, open DevTools, and read the key exchange in the Security panel (called Privacy and security in some versions).
 
-  **Impacted if** it shows anything other than X25519MLKEM768, such as X25519 or P-256.
+  **Impacted if** it shows a classical group, such as X25519 or P-256. Clear if it shows a post-quantum one, such as X25519MLKEM768. Browsers offer X25519MLKEM768 ([Cloudflare](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)), so a server set up only for another group, such as SecP384r1MLKEM1024 for national security systems, can show a classical group here. Test that server with OpenSSL instead, and see 1.6.
 
 - [ ] **1.2** Repeat for every public hostname: APIs, admin panels, staging, mobile backends.
 

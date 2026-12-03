@@ -97,6 +97,7 @@ For more than a few hosts (check 0.2), a scanner is faster than these commands. 
 # Needs OpenSSL 3.5 or later (openssl version). On older versions the command stops with
 # "group 'X25519MLKEM768' cannot be set": that is a client limit, so the result is unknown.
 # Yes if it prints "Negotiated TLS1.3 group: X25519MLKEM768". "<NULL>" or "alert" means no.
+# For national security systems, repeat with -groups SecP384r1MLKEM1024, then -groups MLKEM1024.
 openssl s_client -connect HOST:443 -servername HOST -tls1_3 -groups X25519MLKEM768 </dev/null 2>&1 \
   | grep -E "Negotiated TLS1.3 group|alert"
 

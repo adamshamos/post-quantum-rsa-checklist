@@ -26,7 +26,7 @@
 
 - [ ] **6.5** Choose the post-quantum algorithm each signing key from 6.1 will move to, and check that your signing system can hold it.
 
-  **Impacted if** you have not chosen. ML-DSA is the general choice ([FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf)). For software and firmware, CNSA 2.0 approves the hash-based LMS and XMSS ([NIST SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final)) and also allows ML-DSA-87 ([NSA](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF)). SLH-DSA is a hash-based option with much larger signatures ([FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)). LMS and XMSS are stateful: reusing a one-time key breaks them, so they need a hardware module or signing service that tracks state, and backups that cannot roll it back. See [post-quantum algorithms at a glance](../algorithms.md).
+  **Impacted if** you have not chosen. ML-DSA is the general choice ([FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf)). For software and firmware, CNSA 2.0 approves the hash-based LMS and XMSS, in single-tree forms only ([NIST SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final)) and also allows ML-DSA-87 ([NSA](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF)). SLH-DSA is a hash-based option with much larger signatures, but not for national security systems, because CNSA 2.0 does not include it ([FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)). LMS and XMSS are stateful: reusing a one-time key breaks them, so they need a hardware module or signing service that tracks state, and backups that cannot roll it back. See [post-quantum algorithms at a glance](../algorithms.md).
 
 ---
 
