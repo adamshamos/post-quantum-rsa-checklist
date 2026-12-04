@@ -6,8 +6,8 @@
   "author_url": "https://x.com/adamshamos",
   "repository": "https://github.com/adamshamos/post-quantum-rsa-checklist",
   "summary": "Find where systems depend on RSA and elliptic-curve cryptography, and what to migrate first, after the U.S. government's December 2, 2026 push toward post-quantum cryptography.",
-  "version": "2026-12-03",
-  "last_reviewed": "2026-12-03",
+  "version": "2026-12-04",
+  "last_reviewed": "2026-12-04",
   "disclaimer": "Impacted means there is something to migrate, not that a system was breached. This is a self-check based on public information as of the last_reviewed date. It is not a security assessment or legal advice.",
   "results": {
     "impacted": "The check's Impacted if condition is met.",
@@ -340,7 +340,7 @@
           "page": "checklist/company/03-login-tokens-and-sso.md",
           "rule": "Impacted if",
           "severity": "normal",
-          "guidance": "**Impacted if** it rejects the whole set. The OpenID Foundation found libraries that fail once a provider adds a post-quantum key, even with the usual RS256 key still present ([OpenID Foundation](https://openid.net/post-quantum-openid-connect/)). Logins would then break on the day your provider adds one.",
+          "guidance": "**Impacted if** it rejects the whole set. A write-up on the OpenID Foundation's site describes a common bug, reported by Ralph Bragg of Raidiam: a library that meets a key type it does not know, such as a post-quantum one, fails the entire key set, even with the usual RS256 key still present ([OpenID Foundation](https://openid.net/post-quantum-openid-connect/)). Logins would then break on the day your provider adds one.",
           "links": [
             "https://openid.net/post-quantum-openid-connect/"
           ],
@@ -770,7 +770,7 @@
           "page": "checklist/company/09-devices-and-embedded-hardware.md",
           "rule": "Impacted if",
           "severity": "normal",
-          "guidance": "**Impacted if** the chips predate post-quantum support. The TPM 2.0 specification added ML-KEM and ML-DSA only in March 2026, in version 1.85 ([TCG](https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks)), so chips already in service generally predate it. Ask the manufacturer whether firmware can add them.",
+          "guidance": "**Impacted if** the chips predate post-quantum support. The TPM 2.0 specification added ML-KEM and ML-DSA only in March 2026, in its v185 release ([TCG](https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks)), so chips already in service generally predate it. Ask the manufacturer whether firmware can add them.",
           "links": [
             "https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks"
           ],
@@ -1161,7 +1161,7 @@
       "url": "https://x.com/eastdakota/status/2128333858798186982"
     },
     {
-      "title": "Joint statement on transition to post-quantum cryptography, eight technology companies, December 2, 2026",
+      "title": "Joint statement on transition to post-quantum cryptography, nine technology companies, December 2, 2026",
       "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
     },
     {

@@ -8,7 +8,7 @@ The checklist cites its sources inline. This page collects them in one place. Th
 - [Immediate Actions to Push Toward Post-Quantum, NSA advisory (PDF)](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), read here through [Filippo Valsorda's analysis](https://words.filippo.io/nsa-advisory/)
 - [Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities, ONCD, NSA and CISA, December 2, 2026](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
 - [Matthew Prince, Cloudflare CEO, reply on X, December 2026](https://x.com/eastdakota/status/2128333858798186982)
-- [Joint statement on transition to post-quantum cryptography, eight technology companies, December 2, 2026](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
+- [Joint statement on transition to post-quantum cryptography, nine technology companies, December 2, 2026](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
 - [Initial assessment of Anthropic's findings on lattice cryptography, Cryptography Incident Review Group, November 30, 2026](https://cirg.org/statements/1/)
 - [Statement on recent post-quantum cryptography research, UK NCSC, December 1, 2026](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research)
 

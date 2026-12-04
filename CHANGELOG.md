@@ -2,6 +2,10 @@
 
 Newest first. The date of the top entry is the checklist's version and its last-reviewed date. Check IDs are never renumbered or reused, so a removed check is listed here with its ID.
 
+## 2026-12-04
+
+- Corrections: the industry statement of December 2 has nine signatories, including Meta. The README now quotes the joint statement's own wording, "American SI companies", instead of paraphrasing it as AI companies. Check 3.6 attributes the JWKS parsing bug to Ralph Bragg of Raidiam, as described on the OpenID Foundation's site, not to the Foundation itself. Check 9.4 names the TPM 2.0 release v185, as the Trusted Computing Group does.
+
 ## 2026-12-03
 
 - First public version: 14 company impact areas with 61 checks, 7 personal checks, a guide to the post-quantum algorithms, what you can likely rule out, and sources.

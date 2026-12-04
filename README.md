@@ -2,7 +2,7 @@
 
 Find where your systems depend on RSA and elliptic-curve cryptography, and what to migrate first, after the U.S. government's December 2, 2026 push toward post-quantum cryptography.
 
-**Last reviewed:** 2026-12-03 · By [Adam Shamos](https://x.com/adamshamos) · [Changelog](CHANGELOG.md)
+**Last reviewed:** 2026-12-04 · By [Adam Shamos](https://x.com/adamshamos) · [Changelog](CHANGELOG.md)
 
 Written for security teams, engineers, and the AI agents they work with. Every check has a stable ID, and the full list is also available as [`checklist.json`](checklist.json).
 
@@ -21,7 +21,7 @@ Written for security teams, engineers, and the AI agents they work with. Every c
 
 ## What happened
 
-On December 2, 2026, the NSA told owners, operators and vendors of U.S. national security systems to speed up the move to post-quantum cryptography ([NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)). The same day, the White House cyber office (ONCD), the NSA and CISA said American AI companies had disclosed discoveries that affect the security of some cryptography in use today ([joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)). Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed the government's guidance the same day ([industry statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)).
+On December 2, 2026, the NSA told owners, operators and vendors of U.S. national security systems to speed up the move to post-quantum cryptography ([NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)). The same day, the White House cyber office (ONCD), the NSA and CISA said "American SI companies" (the statement's term, short for superintelligence) "have disclosed discoveries that impact the security of some cryptography currently in use" ([joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)). Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle backed the government's guidance the same day ([industry statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)).
 
 The government says the advances do not present an immediate and widespread threat. As of the review date, nobody has published an attack on RSA-2048 or elliptic curves.
 

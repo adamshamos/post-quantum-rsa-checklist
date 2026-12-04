@@ -30,7 +30,7 @@
 
 - [ ] **3.6** Check how your JWT library handles a post-quantum key in your provider's key set (JWKS).
 
-  **Impacted if** it rejects the whole set. The OpenID Foundation found libraries that fail once a provider adds a post-quantum key, even with the usual RS256 key still present ([OpenID Foundation](https://openid.net/post-quantum-openid-connect/)). Logins would then break on the day your provider adds one.
+  **Impacted if** it rejects the whole set. A write-up on the OpenID Foundation's site describes a common bug, reported by Ralph Bragg of Raidiam: a library that meets a key type it does not know, such as a post-quantum one, fails the entire key set, even with the usual RS256 key still present ([OpenID Foundation](https://openid.net/post-quantum-openid-connect/)). Logins would then break on the day your provider adds one.
 
 ---
 

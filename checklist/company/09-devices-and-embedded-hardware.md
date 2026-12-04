@@ -22,7 +22,7 @@
 
 - [ ] **9.4** Check the TPMs and secure elements in servers, laptops and devices.
 
-  **Impacted if** the chips predate post-quantum support. The TPM 2.0 specification added ML-KEM and ML-DSA only in March 2026, in version 1.85 ([TCG](https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks)), so chips already in service generally predate it. Ask the manufacturer whether firmware can add them.
+  **Impacted if** the chips predate post-quantum support. The TPM 2.0 specification added ML-KEM and ML-DSA only in March 2026, in its v185 release ([TCG](https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks)), so chips already in service generally predate it. Ask the manufacturer whether firmware can add them.
 
 - [ ] **9.5** For each device from 9.2 that cannot be upgraded, set a replacement date and limit its exposure until then.
 
